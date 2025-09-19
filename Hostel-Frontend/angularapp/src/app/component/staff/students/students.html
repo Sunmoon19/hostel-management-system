@@ -1,0 +1,25 @@
+<section>
+  <h2>Students</h2>
+  <div *ngIf="isLoading()">Loading...</div>
+  <div *ngIf="!isLoading() && error()" class="error">{{ error() }}</div>
+  <table *ngIf="!isLoading() && !error()">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Student ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students()">
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ getCourse(s) }}</td>
+        <td>{{ getStudentId(s) }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+

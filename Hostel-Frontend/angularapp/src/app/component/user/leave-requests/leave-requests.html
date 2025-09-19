@@ -1,0 +1,108 @@
+<div class="py-6">
+  <h2 class="text-2xl font-semibold text-gray-900 mb-4">Leave Requests</h2>
+  
+  <!-- New Leave Request Form -->
+  <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Submit Leave Request</h3>
+    
+    <app-error-message *ngIf="error" [message]="error"></app-error-message>
+    <app-success-message *ngIf="success" [message]="success"></app-success-message>
+    
+    <form (ngSubmit)="submitLeaveRequest()" #leaveRequestForm="ngForm">
+      <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+        <div>
+          <label for="fromDate" class="block text-sm font-medium text-gray-700">From Date</label>
+          <input 
+            type="date" 
+            id="fromDate" 
+            name="fromDate" 
+            [(ngModel)]="newLeaveRequest.fromDate"
+            required
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          >
+        </div>
+        
+        <div>
+          <label for="toDate" class="block text-sm font-medium text-gray-700">To Date</label>
+          <input 
+            type="date" 
+            id="toDate" 
+            name="toDate" 
+            [(ngModel)]="newLeaveRequest.toDate"
+            required
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          >
+        </div>
+      </div>
+      
+      <div class="mt-6">
+        <label for="reason" class="block text-sm font-medium text-gray-700">Reason for Leave</label>
+        <textarea 
+          id="reason" 
+          name="reason" 
+          [(ngModel)]="newLeaveRequest.reason"
+          required
+          rows="4"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+        ></textarea>
+      </div>
+      
+      <div class="mt-6">
+        <button 
+          type="submit" 
+          [disabled]="!leaveRequestForm.form.valid || isSubmitting"
+          class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-gray-400"
+        >
+          Submit Request
+        </button>
+      </div>
+    </form>
+  </div>
+  
+  <!-- Leave Requests List -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-4">Your Leave Requests</h3>
+      
+      <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+      
+      <div class="overflow-x-auto" *ngIf="!isLoading">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">From Date</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">To Date</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reason</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <tr *ngIf="leaveRequests.length === 0">
+              <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">
+                No leave requests found
+              </td>
+            </tr>
+            <tr *ngFor="let request of leaveRequests">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                {{ request.fromDate | date }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                {{ request.toDate | date }}
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-500">
+                {{ request.reason }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <span [ngClass]="getStatusColor(request.status)" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full">
+                  {{ request.status || 'Pending' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+

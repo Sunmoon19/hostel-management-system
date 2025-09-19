@@ -1,0 +1,32 @@
+<section>
+  <h3>Users</h3>
+  <form [formGroup]="form" (ngSubmit)="create()" class="form">
+    <input formControlName="name" placeholder="Name" />
+    <input formControlName="email" placeholder="Email" />
+    <input formControlName="password" placeholder="Password" type="password" />
+    <select formControlName="role">
+      <option>Student</option>
+      <option>Warden</option>
+      <option>Admin</option>
+    </select>
+    <input formControlName="contactNumber" placeholder="Contact" />
+    <input formControlName="address" placeholder="Address" />
+    <button type="submit">Create</button>
+  </form>
+  <div *ngIf="error()" class="error">{{ error() }}</div>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users()">
+        <td>{{ u.userId }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role }}</td>
+        <td><button (click)="remove(u.userId)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+

@@ -1,0 +1,31 @@
+<section>
+  <h3>Allocations</h3>
+  <form [formGroup]="form" (ngSubmit)="create()" class="form">
+    <select formControlName="userId">
+      <option [value]="">Select User</option>
+      <option *ngFor="let u of users()" [value]="u.userId">{{ u.name }} ({{ u.email }})</option>
+    </select>
+    <select formControlName="roomId">
+      <option [value]="">Select Room</option>
+      <option *ngFor="let r of rooms()" [value]="r.roomId">{{ r.roomNumber }}</option>
+    </select>
+    <button type="submit">Allocate</button>
+  </form>
+  <div *ngIf="error()" class="error">{{ error() }}</div>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>User</th><th>Room</th><th>From</th><th>To</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of allocations()">
+        <td>{{ a.allocationId }}</td>
+        <td>{{ a.user?.name }}</td>
+        <td>{{ a.room?.roomNumber }}</td>
+        <td>{{ a.allocationDate || '-' }}</td>
+        <td>{{ a.releaseDate || '-' }}</td>
+        <td><button (click)="remove(a.allocationId)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+

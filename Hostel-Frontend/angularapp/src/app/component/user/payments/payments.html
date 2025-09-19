@@ -1,0 +1,50 @@
+<div class="py-6">
+  <h2 class="text-2xl font-semibold text-gray-900 mb-4">Payments</h2>
+  
+  <!-- Payment History -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-4">Payment History</h3>
+      
+      <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+      <app-error-message *ngIf="error" [message]="error"></app-error-message>
+      
+      <div class="overflow-x-auto" *ngIf="!isLoading">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment ID</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment Date</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <tr *ngIf="payments.length === 0">
+              <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                No payments found
+              </td>
+            </tr>
+            <tr *ngFor="let payment of payments">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                #{{ payment.paymentId }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                ₹{{ payment.amount }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <span [ngClass]="getPaymentStatusColor(payment.status || '')" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full">
+                  {{ payment.status || 'Unknown' }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ payment.paymentDate | date }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

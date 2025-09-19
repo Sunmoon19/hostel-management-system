@@ -1,0 +1,28 @@
+<section>
+  <h3>Complaints</h3>
+  <form [formGroup]="form" (ngSubmit)="create()" class="form">
+    <select formControlName="userId">
+      <option [value]="">Select User</option>
+      <option *ngFor="let u of users()" [value]="u.userId">{{ u.name }} ({{ u.email }})</option>
+    </select>
+    <input formControlName="title" placeholder="Title" />
+    <input formControlName="description" placeholder="Description" />
+    <button type="submit">Create</button>
+  </form>
+  <div *ngIf="error()" class="error">{{ error() }}</div>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>User</th><th>Title</th><th>Status</th><th>Created</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of complaints()">
+        <td>{{ c.complaintId }}</td>
+        <td>{{ c.user.name }}</td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.status || 'Open' }}</td>
+        <td>{{ c.createdDate || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+

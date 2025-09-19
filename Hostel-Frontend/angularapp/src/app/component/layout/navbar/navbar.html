@@ -1,0 +1,13 @@
+<nav class="nav">
+  <a routerLink="/" class="brand">Hostel Manager</a>
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active">Home</a>
+    <a *ngIf="isAuthenticated()" routerLink="/user" routerLinkActive="active">Dashboard</a>
+    <a *ngIf="isStaff()" routerLink="/staff" routerLinkActive="active">Staff</a>
+    <a *ngIf="isAdmin()" routerLink="/admin" routerLinkActive="active">Admin</a>
+    <a *ngIf="!isAuthenticated()" routerLink="/login" routerLinkActive="active">Login</a>
+    <a *ngIf="!isAuthenticated()" routerLink="/signup" routerLinkActive="active">Sign up</a>
+    <button *ngIf="isAuthenticated()" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
